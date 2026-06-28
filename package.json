@@ -2,6 +2,17 @@
   "name": "student-assignment-template",
   "version": "1.0.0",
   "description": "Base template for ST0503 BED using Express.js, libsql, and Drizzle ORM",
+  "keywords": [],
+  "homepage": "https://github.com/AY26S1-ST0503/ca1-4A-CM#readme",
+  "bugs": {
+    "url": "https://github.com/AY26S1-ST0503/ca1-4A-CM/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AY26S1-ST0503/ca1-4A-CM.git"
+  },
+  "license": "ISC",
+  "author": "larrythng96",
   "type": "module",
   "main": "index.js",
   "scripts": {
@@ -25,8 +36,5 @@
     "nodemon": "^3.1.0",
     "supertest": "^7.0.0",
     "vitest": "^2.1.9"
-  },
-  "keywords": [],
-  "author": "larrythng96",
-  "license": "ISC"
+  }
 }

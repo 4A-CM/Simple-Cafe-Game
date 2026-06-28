@@ -6,6 +6,9 @@ import express from 'express';
 import cors from 'cors';
 import { setupSwagger } from './_extras/api-docs/swagger.js';
 import { errorHandler } from './src/utils/_errors.js';
+import userRouter from './src/routes/userRoute.js';
+import menuRouter from './src/routes/menuRoute.js';
+import orderRouter from './src/routes/orderRoute.js';
 
 const app = express();
 
@@ -19,7 +22,9 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 // Add your routes here — before the error handler, like this:
 // app.use('/api/your-resource', yourRoutes);
-
+app.use('/users', userRouter);
+app.use('/menu', menuRouter);
+app.use('/orders', orderRouter);
 // Swagger API docs
 await setupSwagger(app);
 
