@@ -1,11 +1,5 @@
-# Student Assignment Template
-
-Express.js + libsql + Drizzle ORM starter for building your own API and frontend feature.
-
-This template now starts without any sample MVC feature routes. Only infrastructure endpoints are pre-wired:
-
-- `GET /api/health`
-- `GET /api-docs`
+## Game Theme and Description
+Welcome! This is a cafe themed game where the player is the owner of a cafe, the aim of the game is to take customers' orders and serve them the correct food and drink to earn money and xp. The money earned can be used to purchase cafe upgrades, such as improving the drink machine, ingredients, and tray capacity. As they gain xp, they level up and unlock new recipes, allowing them to expand their menu and grow their cafe into a more successful business!
 
 ## Setup
 
@@ -15,26 +9,19 @@ npm run db
 npm run dev
 ```
 
-Open http://localhost:3000 after the server starts.
-
 ## Instructions
-1. Create a new user by sending a POST request to http://localhost:3000/users with the following JSON body:
-{
-"username":"This",
-"password": "IsAnExample"
-}
-2. Afterwards, send a GET request to http://localhost:3000/orders/customer/1 to obtain your first customer's order.
-3. Complete and serve the order by sending a POST request to http://localhost:3000/orders/{order_id}/complete with the following JSON body:
-{
-"item_name":"Example",
-"quantity":2
-} 
-4. You should earn money and xp if you served the right item! Afterwards, continue serving customers until you level up! You can check the different menu items by sending a GET request to http://localhost:3000/menu. Additionally, you can filter them by level with " ?level=" Example: http://localhost:3000/menu?level=3
+1. Open http://localhost:3000/create-account.html after the server starts.
+2. Create a new account by entering a username and password, then click create account and it will redirect you to the login page.
+3. Login with your details and you will be brought to the homepage! You can choose to immediately start the game by pressing the button below, or explore and view the menu or the upgrades shop.
+4. When you enter the game, the customer will display their order to you, click on either the drink machine or food display and select your item, then press the "brew selected drink" or "take selected food" button below.
+5. After you are done selecting all the food/drink items, click the serve customer button to give them their order! If the order is correct, you will receive a message with the amount of money and xp you earn. If the order is wrong, try again! Additionally, if you accidentally click a wrong item, you can scroll down to your tray and click the "clear tray" option!
+6. Afterwards, continue serving customers until you level up and get more money. You can use your money to upgrade your cafe and grow your business into a successful one!
 
 
 ## Assumptions
-The maximum player level is Level 10, after which no additional menu items can be unlocked.
-Only one pending customer order can exist at any given time. A new order is generated only after the current order has been completed.
+1. Only one pending customer order can exist at any given time. A new order is generated only after the current order has been completed.
+2. Players start off with a tray capacity of 3 items, this means the orders they get will only be up to 3 items, until they buy the tray capacity upgrade, where they can serve up to 5 items.
+3. The player will not forget their own username/password.
 
 
 
