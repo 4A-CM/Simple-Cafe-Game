@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+        .xp-progress-container {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .xp-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .xp-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #8b5e3c;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .xp-progress-text {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="home-container">
+
+        <!-- Header -->
+        <header class="home-header">
+
+            <div>
+                <h1>Simple Cafe</h1>
+                <p>Welcome back, Cafe Owner!</p>
+            </div>
+
+            <div class="header-buttons">
+
+                <button
+                    class="upgrade-btn"
+                    onclick="window.location.href='upgrades.html'">
+                    ⚙️ Upgrades
+                </button>
+
+                <button
+                    class="logout-btn"
+                    onclick="window.location.href='login.html'">
+                    Log Out
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Player Stats -->
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span class="stat-icon">⭐</span>
+
+                <div>
+
+                    <p>Level</p>
+
+                    <h2 id="homeLevel">1</h2>
+
+                    <div class="xp-progress-container">
+
+                        <div class="xp-progress-bar">
+
+                            <div
+                                class="xp-progress-fill"
+                                id="homeXpProgress">
+                            </div>
+
+                        </div>
+
+                        <p
+                            class="xp-progress-text"
+                            id="homeXpText">
+                            0 / 25 XP
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span class="stat-icon">💰</span>
+
+                <div>
+
+                    <p>Money</p>
+
+                    <h2 id="homeMoney">$0</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Menu Button -->
+        <section class="menu-section">
+
+            <button class="menu-btn" id="menuButton">
+
+                <span class="menu-icon">📃</span>
+
+                <div>
+                    <h2>Menu</h2>
+                    <p>View your unlocked items</p>
+                </div>
+
+            </button>
+
+        </section>
+
+
+        <!-- Menu Panel -->
+        <section class="menu-panel" id="menuPanel">
+
+            <h2>Your Menu</h2>
+
+            <p class="menu-description">
+                Items available in your cafe
+            </p>
+
+
+            <!-- Drinks -->
+            <div class="menu-category">
+
+                <h3>Drinks</h3>
+
+                <div class="menu-scroll">
+
+                    <!-- Level 1 -->
+                    <div class="food-card">
+
+                        <div class="food-icon">☕</div>
+
+                        <h4>Americano</h4>
+
+                        <p>$3</p>
+
+                        <span class="unlocked">
+                            ✓ Unlocked
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 2 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">☕</div>
+
+                        <h4>Latte</h4>
+
+                        <p>$4</p>
+
+                        <span>
+                            🔒 Unlock at Level 2
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 3 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">☕</div>
+
+                        <h4>Espresso</h4>
+
+                        <p>$4</p>
+
+                        <span>
+                            🔒 Unlock at Level 3
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 4 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🧊</div>
+
+                        <h4>Iced Americano</h4>
+
+                        <p>$5</p>
+
+                        <span>
+                            🔒 Unlock at Level 4
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 5 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">☕</div>
+
+                        <h4>Mocha</h4>
+
+                        <p>$5</p>
+
+                        <span>
+                            🔒 Unlock at Level 5
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 6 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">☕</div>
+
+                        <h4>Cappuccino</h4>
+
+                        <p>$5</p>
+
+                        <span>
+                            🔒 Unlock at Level 6
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 7 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍵</div>
+
+                        <h4>Matcha Latte</h4>
+
+                        <p>$8</p>
+
+                        <span>
+                            🔒 Unlock at Level 7
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 8 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">☕</div>
+
+                        <h4>Caramel Macchiato</h4>
+
+                        <p>$8</p>
+
+                        <span>
+                            🔒 Unlock at Level 8
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 9 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍨</div>
+
+                        <h4>Affogato</h4>
+
+                        <p>$10</p>
+
+                        <span>
+                            🔒 Unlock at Level 9
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 10 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🥤</div>
+
+                        <h4>Milkshake</h4>
+
+                        <p>$12</p>
+
+                        <span>
+                            🔒 Unlock at Level 10
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Food -->
+            <div class="menu-category">
+
+                <h3>Food</h3>
+
+                <div class="menu-scroll">
+
+                    <!-- Level 1 -->
+                    <div class="food-card">
+
+                        <div class="food-icon">🥪</div>
+
+                        <h4>Sandwich</h4>
+
+                        <p>$2</p>
+
+                        <span class="unlocked">
+                            ✓ Unlocked
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 2 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🥐</div>
+
+                        <h4>Croissant</h4>
+
+                        <p>$3</p>
+
+                        <span>
+                            🔒 Unlock at Level 2
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 3 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🌰</div>
+
+                        <h4>Chocolate Muffin</h4>
+
+                        <p>$4</p>
+
+                        <span>
+                            🔒 Unlock at Level 3
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 4 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍫</div>
+
+                        <h4>Brownie</h4>
+
+                        <p>$5</p>
+
+                        <span>
+                            🔒 Unlock at Level 4
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 5 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍰</div>
+
+                        <h4>Red Velvet Cake</h4>
+
+                        <p>$10</p>
+
+                        <span>
+                            🔒 Unlock at Level 5
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 6 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍋</div>
+
+                        <h4>Lemon Tart</h4>
+
+                        <p>$10</p>
+
+                        <span>
+                            🔒 Unlock at Level 6
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 7 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍰</div>
+
+                        <h4>Tiramisu</h4>
+
+                        <p>$12</p>
+
+                        <span>
+                            🔒 Unlock at Level 7
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 8 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🫓</div>
+
+                        <h4>Macarons</h4>
+
+                        <p>$12</p>
+
+                        <span>
+                            🔒 Unlock at Level 8
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 9 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍰</div>
+
+                        <h4>Cheesecake</h4>
+
+                        <p>$13</p>
+
+                        <span>
+                            🔒 Unlock at Level 9
+                        </span>
+
+                    </div>
+
+
+                    <!-- Level 10 -->
+                    <div class="food-card locked">
+
+                        <div class="food-icon">🍰</div>
+
+                        <h4>Strawberry Shortcake</h4>
+
+                        <p>$15</p>
+
+                        <span>
+                            🔒 Unlock at Level 10
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Start Game -->
+        <section class="start-section">
+
+            <button
+                class="start-btn"
+                onclick="window.location.href='game.html'">
+                ☕ Start Game
+            </button>
+
+        </section>
+
+    </div>
+
+    <script src="scripts/script.js"></script>
+
+</body>
+
+</html>

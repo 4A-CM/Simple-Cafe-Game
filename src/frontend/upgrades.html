@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upgrades</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+
+
+        .upgrade-page {
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .upgrade-header {
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .upgrade-header h1 {
+            margin: 0;
+        }
+
+        .upgrade-header p {
+            margin: 5px 0 0;
+            color: #777;
+        }
+
+        .upgrade-money {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .back-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .upgrade-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .upgrade-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .upgrade-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .upgrade-card h2 {
+            margin: 5px 0;
+        }
+
+        .upgrade-description {
+            color: #777;
+            min-height: 45px;
+        }
+
+        .upgrade-level {
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .upgrade-cost {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .upgrade-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .upgrade-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .upgrade-message {
+            max-width: 1100px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-weight: 600;
+            min-height: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .upgrade-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .upgrade-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="upgrade-page">
+
+        <!-- HEADER -->
+        <header class="upgrade-header">
+
+            <div>
+                <h1>⚙️ Cafe Upgrades</h1>
+                <p>Improve your cafe and earn more money!</p>
+            </div>
+
+            <div>
+                <div class="upgrade-money" id="upgradeMoney">
+                    💰 $0
+                </div>
+
+                <button
+                    class="back-btn"
+                    onclick="window.location.href='homepage.html'">
+                    ← Back to Home
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- UPGRADES -->
+        <section class="upgrade-grid">
+
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">☕</div>
+
+                <h2>Better Drink Machine</h2>
+
+                <p class="upgrade-description">
+                    Improve your drink machine to earn a flat money bonus from drink orders.
+                </p>
+
+                <div class="upgrade-level">
+                    Level
+                    <span id="drinkMachineLevel">0</span>/5
+                </div>
+
+                <div class="upgrade-cost" id="drinkMachineCost">
+                    💰 $50
+                </div>
+
+                <button
+                    class="upgrade-button"
+                    id="upgradeDrinkMachineButton">
+                    Upgrade
+                </button>
+
+            </div>
+
+
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">🥚</div>
+
+                <h2>Better Ingredients</h2>
+
+                <p class="upgrade-description">
+                    Use better ingredients to earn a flat money bonus from food orders.
+                </p>
+
+                <div class="upgrade-level">
+                    Level
+                    <span id="ingredientLevel">0</span>/5
+                </div>
+
+                <div class="upgrade-cost" id="ingredientCost">
+                    💰 $50
+                </div>
+
+                <button
+                    class="upgrade-button"
+                    id="upgradeIngredientsButton">
+                    Upgrade
+                </button>
+
+            </div>
+
+
+            <!-- TRAY -->
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">🍽️</div>
+
+                <h2>Bigger Tray</h2>
+
+                <p class="upgrade-description">
+                    Increase your tray capacity so you can carry more items at once.
+                </p>
+
+                <div class="upgrade-level">
+                    Capacity:
+                    <span id="trayCapacity">3</span>
+                </div>
+
+                <div class="upgrade-cost" id="trayCost">
+                    💰 $150
+                </div>
+
+                <button
+                    class="upgrade-button"
+                    id="upgradeTrayButton">
+                    Upgrade
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <div
+            class="upgrade-message"
+            id="upgradeMessage">
+        </div>
+
+    </div>
+
+
+    <script src="scripts/upgrades.js"></script>
+
+</body>
+
+</html>
+

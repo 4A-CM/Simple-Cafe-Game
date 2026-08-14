@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&display=swap');
+</style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="cafe-icon">🍨</div>
+
+        <h1>Simple Cafe</h1>
+        <p class="subtitle">Welcome back, cafe owner (•̀ᴗ•́ )و!</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                required
+            >
+
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="login-btn">Enter Cafe</button>
+        </form>
+
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <a href="create-account.html" class="create-btn">Create Account</a>
+
+    </div>
+    <script src="scripts/script.js"></script>
+</body>
+</html>

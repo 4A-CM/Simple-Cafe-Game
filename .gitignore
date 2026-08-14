@@ -1,19 +1,19 @@
 # Dependencies
-node_modules
+node_modules/
+
+#env file
+.env
 
 # OS files
 .DS_Store
 Thumbs.db
 
 # IDE
-.vscode
+.vscode/
 .idea
 
 # Logs
 *.log
-
-# Test coverage
-coverage
 
 # Test coverage
 coverage

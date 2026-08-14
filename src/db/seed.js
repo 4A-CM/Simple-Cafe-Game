@@ -19,13 +19,6 @@ import 'dotenv/config';
 import { tasks, users, userMenu, orders, menuItems } from './schema.js';
 
 // --- Seed data ---
-
-/** Sample tasks inserted when the database is reset. */
-const sampleTasks = [
-  { title: 'Buy groceries', completed: false },
-  { title: 'Read a book', completed: true },
-  { title: 'Go for a walk', completed: false },
-];
 const sampleMenuItems = [
 	{
 		item_name: 'Americano',

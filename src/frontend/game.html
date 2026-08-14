@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simple Cafe - Game</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&family=Outfit:wght@400;500;600;700&display=swap');
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <header class="game-header">
+
+            <div>
+                <h1>Simple Cafe</h1>
+
+                <p>
+                    Serve your customers!
+                </p>
+            </div>
+
+
+            <div class="game-stats">
+
+                <div class="game-stat">
+
+                    <span>⭐</span>
+
+                    <span id="gameLevel">
+                        Level 1
+                    </span>
+
+                </div>
+
+
+                <div class="game-stat">
+
+                    <span>💰</span>
+
+                    <span id="gameMoney">
+                        $0
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             CUSTOMER
+        ========================== -->
+
+        <section class="customer-section">
+
+            <h2>
+                Customer
+            </h2>
+
+
+            <div class="customer-card">
+
+                <div class="customer-icon">
+                   <img
+                        id="customerImage"
+                        src="images/customer1.jpg"
+                        alt="Customer"
+                    >
+                </div>
+
+
+                <div class="customer-info">
+
+                    <h3 id="customerName">
+                        Customer
+                    </h3>
+
+
+                    <p id="customerMessage">
+                        Loading order...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             PREPARATION
+        ========================== -->
+
+        <section class="preparation-section">
+
+            <h2>
+                Prepare Order
+            </h2>
+
+
+
+            <!-- =========================
+                 DRINK MACHINE
+            ========================== -->
+
+            <div class="station">
+
+                <button
+                    type="button"
+                    class="station-button"
+                    id="drinkMachineButton"
+                >
+
+                    <span class="station-icon">
+                        ☕
+                    </span>
+
+
+                    <span class="station-text">
+
+                        <strong>
+                            Drink Machine
+                        </strong>
+
+
+                        <small>
+                            Click to choose a drink
+                        </small>
+
+                    </span>
+
+
+                    <span
+                        class="station-arrow"
+                        id="drinkArrow"
+                    >
+                        ▼
+                    </span>
+
+                </button>
+
+
+
+                <!-- =========================
+                     DRINK OPTIONS
+                ========================== -->
+
+                <div
+                    class="station-options"
+                    id="drinkOptions"
+                >
+
+                    <h3>
+                        Choose a Drink
+                    </h3>
+
+
+                    <!--
+                        JavaScript will automatically
+                        generate the drinks unlocked
+                        for the player's level.
+                    -->
+
+                    <div
+                        class="item-options"
+                        id="drinkItemOptions"
+                    >
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="station-action-button"
+                        id="brewButton"
+                    >
+                        ☕ Brew Selected Drink
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 FOOD DISPLAY
+            ========================== -->
+
+            <div class="station">
+
+                <button
+                    type="button"
+                    class="station-button"
+                    id="foodDisplayButton"
+                >
+
+                    <span class="station-icon">
+                        🥐
+                    </span>
+
+
+                    <span class="station-text">
+
+                        <strong>
+                            Food Display
+                        </strong>
+
+
+                        <small>
+                            Click to choose food
+                        </small>
+
+                    </span>
+
+
+                    <span
+                        class="station-arrow"
+                        id="foodArrow"
+                    >
+                        ▼
+                    </span>
+
+                </button>
+
+
+
+                <!-- =========================
+                     FOOD OPTIONS
+                ========================== -->
+
+                <div
+                    class="station-options"
+                    id="foodOptions"
+                >
+
+                    <h3>
+                        Choose Food
+                    </h3>
+
+
+                    <!--
+                        JavaScript will automatically
+                        generate the food items unlocked
+                        for the player's level.
+                    -->
+
+                    <div
+                        class="item-options"
+                        id="foodItemOptions"
+                    >
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="station-action-button"
+                        id="takeFoodButton"
+                    >
+                        🥐 Take Selected Food
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             TRAY
+        ========================== -->
+
+        <section class="tray-section">
+
+            <h2>
+                Your Tray
+            </h2>
+
+
+            <p class="tray-description">
+                Items prepared for the customer
+            </p>
+
+
+            <div
+                class="tray"
+                id="tray"
+            >
+
+                <p class="empty-tray">
+                    Your tray is empty
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="clear-tray-button"
+                id="clearTrayButton"
+            >
+                🗑 Clear Tray
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             GAME MESSAGE
+        ========================== -->
+
+        <p
+            class="game-message"
+            id="gameMessage"
+        ></p>
+
+
+
+        <!-- =========================
+             SERVE CUSTOMER
+        ========================== -->
+
+        <section class="serve-section">
+
+            <button
+                type="button"
+                class="serve-button"
+                id="serveButton"
+            >
+                🍽 Serve Customer
+            </button>
+
+
+            <button
+                type="button"
+                class="exit-button"
+                id="exitButton"
+            >
+                ← Exit Cafe
+            </button>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="scripts/script.js"></script>
+
+</body>
+
+</html>

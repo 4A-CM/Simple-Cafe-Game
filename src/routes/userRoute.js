@@ -1,27 +1,48 @@
-import { Router } from 'express';
+import { Router } from "express";
+
 import {
-	createUser,
-	getUsers,
-	getUser,
-	editUser,
-	removeUser,
-} from '../controllers/usersController.js';
+  createUser,
+  loginUser,
+  getUsers,
+  getUser,
+  editUser,
+  removeUser,
+  getUpgrades,
+  buyDrinkMachineUpgrade,
+  buyIngredientsUpgrade,
+  buyTrayUpgrade,
+} from "../controllers/usersController.js";
+
+import { authenticateToken } from "../middlewares/authMiddleware.js";
 
 const userRouter = Router();
 
-// Create a new user
-userRouter.post('/', createUser);
+userRouter.post("/", createUser);
 
-// Get all users
-userRouter.get('/', getUsers);
+userRouter.post("/login", loginUser);
 
-// Get a user by ID
-userRouter.get('/:id', getUser);
+userRouter.get("/", authenticateToken, getUsers);
 
-// Update a user
-userRouter.put('/:id', editUser);
+userRouter.get("/:id/upgrades", authenticateToken, getUpgrades);
 
-// Delete a user
-userRouter.delete('/:id', removeUser);
+userRouter.put(
+  "/:id/upgrades/drink-machine",
+  authenticateToken,
+  buyDrinkMachineUpgrade,
+);
+
+userRouter.put(
+  "/:id/upgrades/ingredients",
+  authenticateToken,
+  buyIngredientsUpgrade,
+);
+
+userRouter.put("/:id/upgrades/tray", authenticateToken, buyTrayUpgrade);
+
+userRouter.get("/:id", authenticateToken, getUser);
+
+userRouter.put("/:id", authenticateToken, editUser);
+
+userRouter.delete("/:id", authenticateToken, removeUser);
 
 export default userRouter;
