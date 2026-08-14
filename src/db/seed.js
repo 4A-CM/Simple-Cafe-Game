@@ -1,12 +1,9 @@
-// ✏️ EDIT THIS FILE — add seed data for your own tables below the example tasks.
+// ✏️ EDIT THIS FILE — add seed data for your own tables.
 
 /**
  * Seed data and database reset script. Run with: npm run db
  *
- * To add your own seed data:
- *   1. Import your table schema from './schema.js'
- *   2. Add a sample data array
- *   3. Insert it inside the seed() function with db.insert()
+ * This file seeds the menu items used by the cafe game.
  */
 
 import fs from 'fs';
@@ -16,9 +13,10 @@ import { fileURLToPath } from 'url';
 import 'dotenv/config';
 
 // Import your table schemas here
-import { tasks, users, userMenu, orders, menuItems } from './schema.js';
+import { menuItems } from './schema.js';
 
 // --- Seed data ---
+
 const sampleMenuItems = [
 	{
 		item_name: 'Americano',
@@ -161,14 +159,16 @@ const sampleMenuItems = [
 		base_xp: 40,
 	},
 ];
+
 // --- Seed function ---
 
 /** Insert seed data into the database. */
 export const seed = async (db) => {
-  await db.insert(tasks).values(sampleTasks);
-  console.log(`  Inserted ${sampleTasks.length} tasks`);
-  await db.insert(menuItems).values(sampleMenuItems);
-  console.log(`Inserted ${sampleMenuItems.length} menu items`);
+	await db.insert(menuItems).values(sampleMenuItems);
+
+	console.log(
+		`Inserted ${sampleMenuItems.length} menu items`
+	);
 };
 
 // --- Database reset (no need to modify below) ---
@@ -182,30 +182,33 @@ const dbPath = dbUrl.replace('file:', '');
 const absoluteDbPath = path.resolve(projectRoot, dbPath);
 
 const resetDatabase = async () => {
-  try {
-    // Step 1 — Delete the old database file
-    if (fs.existsSync(absoluteDbPath)) {
-      fs.unlinkSync(absoluteDbPath);
-      console.log(`Deleted old database: ${dbPath}`);
-    }
+	try {
+		// Step 1 — Delete the old database file
+		if (fs.existsSync(absoluteDbPath)) {
+			fs.unlinkSync(absoluteDbPath);
+			console.log(`Deleted old database: ${dbPath}`);
+		}
 
-    // Step 2 — Recreate tables from schema.js
-    console.log('Creating tables from schema...');
-    execSync('npx drizzle-kit push', {
-      cwd: projectRoot,
-      stdio: 'inherit',
-    });
+		// Step 2 — Recreate tables from schema.js
+		console.log('Creating tables from schema...');
+		execSync('npx drizzle-kit push', {
+			cwd: projectRoot,
+			stdio: 'inherit',
+		});
 
-    // Step 3 — Insert seed data
-    console.log('Seeding database...');
-    const { db } = await import('./connection.js');
-    await seed(db);
+		// Step 3 — Insert seed data
+		console.log('Seeding database...');
+		const { db } = await import('./connection.js');
+		await seed(db);
 
-    console.log('Done! Database is ready.');
-  } catch (error) {
-    console.error('Failed to reset database:', error.message);
-    process.exit(1);
-  }
+		console.log('Done! Database is ready.');
+	} catch (error) {
+		console.error(
+			'Failed to reset database:',
+			error.message
+		);
+		process.exit(1);
+	}
 };
 
 resetDatabase();
