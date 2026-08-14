@@ -17,6 +17,28 @@ npm run dev
 
 Open http://localhost:3000 after the server starts.
 
+## Instructions
+1. Create a new user by sending a POST request to http://localhost:3000/users with the following JSON body:
+{
+"username":"This",
+"password": "IsAnExample"
+}
+2. Afterwards, send a GET request to http://localhost:3000/orders/customer/1 to obtain your first customer's order.
+3. Complete and serve the order by sending a POST request to http://localhost:3000/orders/{order_id}/complete with the following JSON body:
+{
+"item_name":"Example",
+"quantity":2
+} 
+4. You should earn money and xp if you served the right item! Afterwards, continue serving customers until you level up! You can check the different menu items by sending a GET request to http://localhost:3000/menu. Additionally, you can filter them by level with " ?level=" Example: http://localhost:3000/menu?level=3
+
+
+## Assumptions
+The maximum player level is Level 10, after which no additional menu items can be unlocked.
+Only one pending customer order can exist at any given time. A new order is generated only after the current order has been completed.
+
+
+
+
 ## Build Your Feature
 
 1. Add tables in `src/db/schema.js`
